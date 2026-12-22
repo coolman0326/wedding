@@ -447,6 +447,23 @@
         #musicToggle:not([hidden]) { display: inline-flex; }
         #musicToggle[aria-pressed="true"] { background: #854f3e; color: white; border-color: transparent; }
         #musicToggle:focus-visible { outline: 2px solid #854f3e; outline-offset: 3px; }
+        #rsvpResult { z-index: 70; --result-color: #5f7a5c; }
+        #rsvpResult[data-type="error"] { --result-color: #b23a2e; }
+        #rsvpResult[data-type="warning"] { --result-color: #9a6420; }
+        .rsvp-result-badge {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 5rem;
+            height: 5rem;
+            margin-inline: auto;
+            border-radius: 999px;
+            color: white;
+            font-size: 2.5rem;
+        }
+        .rsvp-result-badge, #rsvpResultClose { background: var(--result-color); }
+        #rsvpResultTitle { color: var(--result-color); }
+        #rsvpResultClose:focus-visible { outline: 3px solid var(--result-color); outline-offset: 3px; }
         #toast { bottom: max(4.35rem, calc(env(safe-area-inset-bottom) + 3.35rem)); }
         @media (max-width: 767px) {
             .zine-container :is(h1, h2, h3) { text-wrap: balance; }
@@ -838,7 +855,7 @@
             </div>
 
             <form id="rsvpForm" class="space-y-4 text-left">
-<div><label for="guestName" class="block text-sm text-wood mb-1">您的姓名 *</label><input id="guestName" type="text" required placeholder="請輸入全名" class="w-full rounded-xl border border-latte bg-paper px-3.5 py-2.5 text-ink focus:outline-none focus:border-terracotta"></div><div><label class="block text-sm text-wood mb-1.5">您與新人的關係 *</label><div class="grid grid-cols-1 sm:grid-cols-3 gap-3"><label class="cursor-pointer"><input type="radio" name="guestSide" value="新郎親友" class="peer sr-only" required><div class="text-center py-2.5 rounded-xl border border-latte bg-paper text-wood peer-checked:bg-terracotta peer-checked:text-white peer-checked:border-terracotta transition">新郎親友</div></label><label class="cursor-pointer"><input type="radio" name="guestSide" value="新娘親友" class="peer sr-only" required><div class="text-center py-2.5 rounded-xl border border-latte bg-paper text-wood peer-checked:bg-terracotta peer-checked:text-white peer-checked:border-terracotta transition">新娘親友</div></label><label class="cursor-pointer"><input type="radio" name="guestSide" value="長輩親戚" class="peer sr-only" required><div class="text-center py-2.5 rounded-xl border border-latte bg-paper text-wood peer-checked:bg-terracotta peer-checked:text-white peer-checked:border-terracotta transition">長輩親戚</div></label></div></div><div><label class="block text-sm text-wood mb-1.5">請問您是否能出席婚宴 *</label><div class="grid grid-cols-1 sm:grid-cols-3 gap-3"><label class="cursor-pointer"><input type="radio" name="attending" value="確定出席" class="peer sr-only" required><div class="text-center py-2.5 rounded-xl border border-latte bg-paper text-wood peer-checked:bg-terracotta peer-checked:text-white peer-checked:border-terracotta transition">確定出席</div></label><label class="cursor-pointer"><input type="radio" name="attending" value="無法出席" class="peer sr-only" required><div class="text-center py-2.5 rounded-xl border border-latte bg-paper text-wood peer-checked:bg-terracotta peer-checked:text-white peer-checked:border-terracotta transition">無法出席</div></label><label class="cursor-pointer"><input type="radio" name="attending" value="目前尚未確定" class="peer sr-only" required><div class="text-center py-2.5 rounded-xl border border-latte bg-paper text-wood peer-checked:bg-terracotta peer-checked:text-white peer-checked:border-terracotta transition">目前尚未確定</div></label></div></div><div><label for="guestPhone" class="block text-sm text-wood mb-1">連絡資訊（電話 or LINE ID）</label><input id="guestPhone" type="text" placeholder="請輸入電話或 LINE ID" class="w-full rounded-xl border border-latte bg-paper px-3.5 py-2.5 text-ink focus:outline-none focus:border-terracotta"></div><div id="guestCountWrapper"><label class="block text-sm text-wood mb-2">出席人數（含您本人） *</label><div class="grid grid-cols-2 gap-3"><div><label for="adultCount" class="block text-sm text-wood mb-1">大人</label><select id="adultCount" required class="w-full rounded-xl border border-latte bg-paper px-3.5 py-2.5 text-ink focus:outline-none focus:border-terracotta"><option value="" disabled selected>請選擇</option><option value="0">0位</option><option value="1">1位</option><option value="2">2位</option><option value="3">3位</option><option value="4">4位</option></select></div><div><label for="childCount" class="block text-sm text-wood mb-1">小孩</label><select id="childCount" required class="w-full rounded-xl border border-latte bg-paper px-3.5 py-2.5 text-ink focus:outline-none focus:border-terracotta"><option value="" disabled selected>請選擇</option><option value="0">0位</option><option value="1">1位</option><option value="2">2位</option><option value="3">3位</option><option value="4">4位</option></select></div></div></div><div><label for="chairCount" class="block text-sm text-wood mb-1">是否需要兒童座椅 *</label><select id="chairCount" required class="w-full rounded-xl border border-latte bg-paper px-3.5 py-2.5 text-ink focus:outline-none focus:border-terracotta"><option value="" disabled selected>請選擇</option><option value="0">不需要</option><option value="1">需要1張</option><option value="2">需要2張</option><option value="3">需要3張</option><option value="4">需要4張</option></select></div><div><label for="vegetarianCount" class="block text-sm text-wood mb-1">是否需要提供素食餐點 *</label><select id="vegetarianCount" required class="w-full rounded-xl border border-latte bg-paper px-3.5 py-2.5 text-ink focus:outline-none focus:border-terracotta"><option value="" disabled selected>請選擇</option><option value="0">不需要</option><option value="1">1人份</option><option value="2">2人份</option><option value="3">3人份</option><option value="4">4人份</option><option value="5">5人份</option></select></div><div><label class="block text-sm text-wood mb-1.5">是否需要電子囍帖或是紙本囍帖</label><div class="grid grid-cols-1 sm:grid-cols-3 gap-3"><label class="cursor-pointer"><input type="radio" name="invitation" value="不需要" class="peer sr-only" ><div class="text-center py-2.5 rounded-xl border border-latte bg-paper text-wood peer-checked:bg-terracotta peer-checked:text-white peer-checked:border-terracotta transition">不需要</div></label><label class="cursor-pointer"><input type="radio" name="invitation" value="電子囍帖" class="peer sr-only" ><div class="text-center py-2.5 rounded-xl border border-latte bg-paper text-wood peer-checked:bg-terracotta peer-checked:text-white peer-checked:border-terracotta transition">電子囍帖</div></label><label class="cursor-pointer"><input type="radio" name="invitation" value="紙本囍帖" class="peer sr-only" ><div class="text-center py-2.5 rounded-xl border border-latte bg-paper text-wood peer-checked:bg-terracotta peer-checked:text-white peer-checked:border-terracotta transition">紙本囍帖</div></label></div></div><div id="invitationEmailWrapper" class="hidden"><label for="guestEmail" class="block text-sm text-wood mb-1">電子郵件 *</label><input id="guestEmail" type="email" placeholder="請輸入收取電子囍帖的電子郵件" class="w-full rounded-xl border border-latte bg-paper px-3.5 py-2.5 text-ink focus:outline-none focus:border-terracotta"></div><div id="invitationAddressWrapper" class="hidden"><label for="guestAddress" class="block text-sm text-wood mb-1">收件地址 *</label><input id="guestAddress" type="text" placeholder="請輸入郵遞區號及完整收件地址" class="w-full rounded-xl border border-latte bg-paper px-3.5 py-2.5 text-ink focus:outline-none focus:border-terracotta"></div><div><label for="guestMessage" class="block text-sm text-wood mb-1">祝福的話與想對新人說的話</label><textarea id="guestMessage" rows="3" placeholder="寫下你們的祝福吧..." class="w-full rounded-xl border border-latte bg-paper px-3.5 py-2.5 text-ink focus:outline-none focus:border-terracotta"></textarea></div><button id="submitBtn" type="submit" class="w-full py-3.5 rounded-full bg-terracotta text-white font-bold tracking-wider shadow-md hover:opacity-90 transition">送出出席回覆 ✨</button></form>
+<div><label for="guestName" class="block text-sm text-wood mb-1">您的姓名 *</label><input id="guestName" type="text" required placeholder="請輸入全名" class="w-full rounded-xl border border-latte bg-paper px-3.5 py-2.5 text-ink focus:outline-none focus:border-terracotta"></div><div><label class="block text-sm text-wood mb-1.5">您與新人的關係 *</label><div class="grid grid-cols-1 sm:grid-cols-3 gap-3"><label class="cursor-pointer"><input type="radio" name="guestSide" value="新郎親友" class="peer sr-only" required><div class="text-center py-2.5 rounded-xl border border-latte bg-paper text-wood peer-checked:bg-terracotta peer-checked:text-white peer-checked:border-terracotta transition">新郎親友</div></label><label class="cursor-pointer"><input type="radio" name="guestSide" value="新娘親友" class="peer sr-only" required><div class="text-center py-2.5 rounded-xl border border-latte bg-paper text-wood peer-checked:bg-terracotta peer-checked:text-white peer-checked:border-terracotta transition">新娘親友</div></label><label class="cursor-pointer"><input type="radio" name="guestSide" value="長輩親戚" class="peer sr-only" required><div class="text-center py-2.5 rounded-xl border border-latte bg-paper text-wood peer-checked:bg-terracotta peer-checked:text-white peer-checked:border-terracotta transition">長輩親戚</div></label></div></div><div><label class="block text-sm text-wood mb-1.5">請問您是否能出席婚宴 *</label><div class="grid grid-cols-1 sm:grid-cols-3 gap-3"><label class="cursor-pointer"><input type="radio" name="attending" value="確定出席" class="peer sr-only" required><div class="text-center py-2.5 rounded-xl border border-latte bg-paper text-wood peer-checked:bg-terracotta peer-checked:text-white peer-checked:border-terracotta transition">確定出席</div></label><label class="cursor-pointer"><input type="radio" name="attending" value="無法出席" class="peer sr-only" required><div class="text-center py-2.5 rounded-xl border border-latte bg-paper text-wood peer-checked:bg-terracotta peer-checked:text-white peer-checked:border-terracotta transition">無法出席</div></label><label class="cursor-pointer"><input type="radio" name="attending" value="目前尚未確定" class="peer sr-only" required><div class="text-center py-2.5 rounded-xl border border-latte bg-paper text-wood peer-checked:bg-terracotta peer-checked:text-white peer-checked:border-terracotta transition">目前尚未確定</div></label></div></div><div><label for="guestPhone" class="block text-sm text-wood mb-1">連絡資訊（電話 or LINE ID）</label><input id="guestPhone" type="text" placeholder="請輸入電話或 LINE ID" class="w-full rounded-xl border border-latte bg-paper px-3.5 py-2.5 text-ink focus:outline-none focus:border-terracotta"></div><div id="guestCountWrapper"><label class="block text-sm text-wood mb-2">出席人數（含您本人）</label><div class="grid grid-cols-2 gap-3"><div><label for="adultCount" class="block text-sm text-wood mb-1">大人 *</label><select id="adultCount" required class="w-full rounded-xl border border-latte bg-paper px-3.5 py-2.5 text-ink focus:outline-none focus:border-terracotta"><option value="" disabled selected>請選擇</option><option value="0">0位</option><option value="1">1位</option><option value="2">2位</option><option value="3">3位</option><option value="4">4位</option></select></div><div><label for="childCount" class="block text-sm text-wood mb-1">小孩</label><select id="childCount" class="w-full rounded-xl border border-latte bg-paper px-3.5 py-2.5 text-ink focus:outline-none focus:border-terracotta"><option value="" disabled selected>請選擇</option><option value="0">0位</option><option value="1">1位</option><option value="2">2位</option><option value="3">3位</option><option value="4">4位</option></select></div></div></div><div><label for="chairCount" class="block text-sm text-wood mb-1">是否需要兒童座椅</label><select id="chairCount" class="w-full rounded-xl border border-latte bg-paper px-3.5 py-2.5 text-ink focus:outline-none focus:border-terracotta"><option value="" disabled selected>請選擇</option><option value="0">不需要</option><option value="1">需要1張</option><option value="2">需要2張</option><option value="3">需要3張</option><option value="4">需要4張</option></select></div><div><label for="vegetarianCount" class="block text-sm text-wood mb-1">是否需要提供素食餐點 *</label><select id="vegetarianCount" required class="w-full rounded-xl border border-latte bg-paper px-3.5 py-2.5 text-ink focus:outline-none focus:border-terracotta"><option value="" disabled selected>請選擇</option><option value="0">不需要</option><option value="1">1人份</option><option value="2">2人份</option><option value="3">3人份</option><option value="4">4人份</option><option value="5">5人份</option></select></div><div><label class="block text-sm text-wood mb-1.5">是否需要電子囍帖或是紙本囍帖</label><div class="grid grid-cols-1 sm:grid-cols-3 gap-3"><label class="cursor-pointer"><input type="radio" name="invitation" value="不需要" class="peer sr-only" ><div class="text-center py-2.5 rounded-xl border border-latte bg-paper text-wood peer-checked:bg-terracotta peer-checked:text-white peer-checked:border-terracotta transition">不需要</div></label><label class="cursor-pointer"><input type="radio" name="invitation" value="電子囍帖" class="peer sr-only" ><div class="text-center py-2.5 rounded-xl border border-latte bg-paper text-wood peer-checked:bg-terracotta peer-checked:text-white peer-checked:border-terracotta transition">電子囍帖</div></label><label class="cursor-pointer"><input type="radio" name="invitation" value="紙本囍帖" class="peer sr-only" ><div class="text-center py-2.5 rounded-xl border border-latte bg-paper text-wood peer-checked:bg-terracotta peer-checked:text-white peer-checked:border-terracotta transition">紙本囍帖</div></label></div></div><div id="invitationEmailWrapper" class="hidden"><label for="guestEmail" class="block text-sm text-wood mb-1">電子郵件 *</label><input id="guestEmail" type="email" placeholder="請輸入收取電子囍帖的電子郵件" class="w-full rounded-xl border border-latte bg-paper px-3.5 py-2.5 text-ink focus:outline-none focus:border-terracotta"></div><div id="invitationAddressWrapper" class="hidden"><label for="guestAddress" class="block text-sm text-wood mb-1">收件地址 *</label><input id="guestAddress" type="text" placeholder="請輸入郵遞區號及完整收件地址" class="w-full rounded-xl border border-latte bg-paper px-3.5 py-2.5 text-ink focus:outline-none focus:border-terracotta"></div><div><label for="guestMessage" class="block text-sm text-wood mb-1">祝福的話與想對新人說的話</label><textarea id="guestMessage" rows="3" placeholder="寫下你們的祝福吧..." class="w-full rounded-xl border border-latte bg-paper px-3.5 py-2.5 text-ink focus:outline-none focus:border-terracotta"></textarea></div><button id="submitBtn" type="submit" class="w-full py-3.5 rounded-full bg-terracotta text-white font-bold tracking-wider shadow-md hover:opacity-90 transition">送出出席回覆 ✨</button></form>
         </section>
 
         <!-- ==================== 6. 宴客資訊與交通指南 ==================== -->
@@ -1054,6 +1071,16 @@
         <span id="toastText">訊息提示</span>
     </div>
 
+    <!-- ==================== 送出結果視窗 ==================== -->
+    <div id="rsvpResult" class="fixed inset-0 hidden items-center justify-center p-5 bg-ink/60" role="alertdialog" aria-modal="true" aria-labelledby="rsvpResultTitle" aria-describedby="rsvpResultText">
+        <div class="w-full max-w-sm bg-white rounded-3xl px-6 py-8 text-center shadow-2xl">
+            <div class="rsvp-result-badge"><i id="rsvpResultIcon" class="fa-solid fa-check" aria-hidden="true"></i></div>
+            <h3 id="rsvpResultTitle" class="text-2xl font-bold text-ink mt-5"></h3>
+            <p id="rsvpResultText" class="text-lg text-ink mt-3 leading-relaxed"></p>
+            <button id="rsvpResultClose" type="button" onclick="closeRsvpResult()" class="w-full mt-7 py-3.5 rounded-full text-white text-lg font-bold tracking-wider"></button>
+        </div>
+    </div>
+
     <!-- ==================== JavaScript 互動邏輯 ==================== -->
     <script>
         const GOOGLE_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbx0OrLJbuI2SqFa7BJiItJ6ul85SjKOdYpQoJzmsvypSKPtE22lyoFrYguoMVHvLn_i/exec';
@@ -1140,7 +1167,40 @@
         // Google Apps Script 網頁應用程式網址（負責寫入試算表）
         const RSVP_ENDPOINT = 'https://script.google.com/macros/s/AKfycbwMfHMFVXu5f5XuXd5LJfGShS8HFyeE-aJ5Ll1px9wWC2nYEmst3JhodNywnKZsgc6D/exec';
 
-        function toggleAttendFields() {}
+        // 選「無法出席」時人數、座椅及素食自動帶入 0，改選其他選項則還原
+        const countFieldIds = ['adultCount', 'childCount', 'chairCount', 'vegetarianCount'];
+        let savedCounts = null;
+        function toggleAttendFields() {
+            const absent = document.querySelector('input[name="attending"]:checked')?.value === '無法出席';
+            if (absent && !savedCounts) {
+                savedCounts = countFieldIds.map(id => document.getElementById(id).value);
+                countFieldIds.forEach(id => { document.getElementById(id).value = '0'; });
+            } else if (!absent && savedCounts) {
+                countFieldIds.forEach((id, i) => { document.getElementById(id).value = savedCounts[i]; });
+                savedCounts = null;
+            }
+        }
+
+        // 送出結果視窗：需由賓客按下按鈕才會關閉
+        function showRsvpResult(type, title, message) {
+            const modal = document.getElementById('rsvpResult');
+            modal.dataset.type = type;
+            document.getElementById('rsvpResultIcon').className = 'fa-solid ' + (type === 'success' ? 'fa-check' : type === 'error' ? 'fa-xmark' : 'fa-exclamation');
+            document.getElementById('rsvpResultTitle').textContent = title;
+            document.getElementById('rsvpResultText').textContent = message;
+            document.getElementById('rsvpResultClose').textContent = type === 'success' ? '完成' : '返回表單';
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            document.getElementById('rsvpResultClose').focus({preventScroll: true});
+        }
+
+        function closeRsvpResult() {
+            const modal = document.getElementById('rsvpResult');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+            document.getElementById('submitBtn').focus({preventScroll: true});
+        }
+
         function handleRsvpSubmit(event) {
             event.preventDefault();
             const form = event.currentTarget;
@@ -1148,13 +1208,13 @@
             const val = id => document.getElementById(id).value;
             const radio = name => form.querySelector('input[name="' + name + '"]:checked')?.value || '';
             const payload = {name: val('guestName').trim(), phone: val('guestPhone').trim(), side: radio('guestSide'), attending: radio('attending'), adults: Number(val('adultCount')), children: Number(val('childCount')), childSeat: Number(val('chairCount')), vegetarian: Number(val('vegetarianCount')), invitation: radio('invitation'), email: val('guestEmail').trim(), address: val('guestAddress').trim(), message: val('guestMessage').trim()};
-            if (!payload.name) { showToast('請填寫姓名'); return; }
-            if (payload.invitation === '電子囍帖' && !payload.email) { showToast('請填寫電子郵件'); return; }
-            if (payload.invitation === '紙本囍帖' && !payload.address) { showToast('請填寫收件地址'); return; }
+            if (!payload.name) { showRsvpResult('warning', '回覆尚未送出', '請填寫姓名'); return; }
+            if (payload.invitation === '電子囍帖' && !payload.email) { showRsvpResult('warning', '回覆尚未送出', '請填寫電子郵件'); return; }
+            if (payload.invitation === '紙本囍帖' && !payload.address) { showRsvpResult('warning', '回覆尚未送出', '請填寫收件地址'); return; }
             if (payload.invitation !== '電子囍帖') payload.email = '';
             if (payload.invitation !== '紙本囍帖') payload.address = '';
-            if (payload.attending === '無法出席' && (payload.adults || payload.children || payload.childSeat || payload.vegetarian)) { showToast('無法出席請將人數、座椅及餐點設為 0 或不需要'); return; }
-            if (payload.attending === '確定出席' && payload.adults + payload.children === 0) { showToast('請填寫出席人數'); return; }
+            if (payload.attending === '無法出席' && (payload.adults || payload.children || payload.childSeat || payload.vegetarian)) { showRsvpResult('warning', '回覆尚未送出', '無法出席請將人數、座椅及餐點設為 0 或不需要'); return; }
+            if (payload.attending === '確定出席' && payload.adults + payload.children === 0) { showRsvpResult('warning', '回覆尚未送出', '請填寫出席人數'); return; }
             btn.disabled = true;
             btn.textContent = '正在幫您傳送回覆...';
             const finish = () => { btn.disabled = false; btn.textContent = '送出出席回覆 ✨'; };
@@ -1163,10 +1223,10 @@
                 .then(res => res.json())
                 .then(result => {
                     finish();
-                    if (!result.success) { showToast(result.error || '傳送失敗，請再試一次喔！'); return; }
-                    form.reset(); toggleInvitationFields(); showToast('已收到您的回覆，謝謝您！');
+                    if (!result.success) { showRsvpResult('error', '回覆沒有送出', result.error || '傳送失敗，請再試一次喔！'); return; }
+                    form.reset(); savedCounts = null; toggleInvitationFields(); showRsvpResult('success', '回覆已送出！', '已收到您的回覆，謝謝您！');
                 })
-                .catch(() => { finish(); showToast('傳送失敗，請再試一次喔！'); });
+                .catch(() => { finish(); showRsvpResult('error', '回覆沒有送出', '傳送失敗，請確認網路連線後再試一次。您填寫的內容還保留著。'); });
         }
 
         // 依囍帖選項顯示電子郵件或收件地址，並切換必填
@@ -1183,6 +1243,8 @@
         if (rsvpFormEl) {
             rsvpFormEl.addEventListener('submit', handleRsvpSubmit);
             rsvpFormEl.querySelectorAll('input[name="invitation"]').forEach(input => input.addEventListener('change', toggleInvitationFields));
+            rsvpFormEl.querySelectorAll('input[name="attending"]').forEach(input => input.addEventListener('change', toggleAttendFields));
+            document.addEventListener('keydown', event => { if (event.key === 'Escape' && !document.getElementById('rsvpResult').classList.contains('hidden')) closeRsvpResult(); });
         }
 
     </script>
