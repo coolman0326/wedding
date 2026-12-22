@@ -1269,6 +1269,9 @@
                 icon.className = playing ? "fa-solid fa-volume-high" : "fa-solid fa-volume-xmark";
             }
 
+            // 瀏覽器擋下自動播放時，賓客第一次點按畫面或按鍵就開始播放
+            const firstGestures = ["pointerup", "touchend", "click", "keydown"];
+
             function playFromPageClick(event) {
                 if (!control.contains(event.target) && track.paused) {
                     track.play()?.catch(() => {});
@@ -1277,11 +1280,13 @@
 
             track.addEventListener("playing", () => {
                 reflectPlayback(true);
-                document.removeEventListener("click", playFromPageClick, true);
+                firstGestures.forEach(type => document.removeEventListener(type, playFromPageClick, true));
             });
             track.addEventListener("pause", () => reflectPlayback(false));
             track.addEventListener("error", () => reflectPlayback(false));
-            document.addEventListener("click", playFromPageClick, true);
+            firstGestures.forEach(type => document.addEventListener(type, playFromPageClick, true));
+            // 網頁一打開就嘗試播放
+            if (track.paused) track.play()?.catch(() => {});
             control.addEventListener("click", () => {
                 if (!track.paused) {
                     track.pause();
